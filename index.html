@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Segara Seafood | Hasil Laut Indonesia</title>
+    <link rel="icon" href="assets/images/logo-biru.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="bootstrap-5.3.3-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-white sticky-top">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#beranda">
+          <img src="assets/images/logo-biru.svg" alt="" width="42" height="32">
+          <span>Segara Seafood<small>Hasil Laut Segar</small>
+          </span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" onclick="pilihMenu(this)" href="#beranda">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="pilihMenu(this)" href="#tentang">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="pilihMenu(this)" href="#katalog">Katalog</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="pilihMenu(this)" href="#galeri">Galeri</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" onclick="pilihMenu(this)" href="#kontak">Kontak</a>
+            </li>
+            <li class="nav-item ms-lg-2">
+              <a class="btn btn-primary btn-sm px-3" onclick="pilihMenu(this)" href="#pemesanan">Pesan Seafood</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <section id="beranda" class="home-banner">
+        <div class="container py-5">
+          <div class="row">
+            <div class="col-md-7 col-lg-6">
+              <h1>Jelajahi Kekayaan<br>Laut Indonesia</h1>
+              <div class="accent-line"></div>
+              <p>Temukan berbagai pilihan seafood dan kenali kekayaan hasil laut Nusantara.</p>
+              <a href="#katalog" class="btn btn-primary">Jelajahi Seafood</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="tentang" class="section-space">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+              <img src="assets/images/hero.jpg" class="hero-photo img-fluid w-100" alt="Foto nelayan dan hasil tangkapan di pelabuhan">
+            </div>
+            <div class="col-lg-7">
+              <span class="eyebrow">TENTANG KAMI</span>
+              <h2 class="about-title">Mengenal Segara Seafood</h2>
+              <p>Segara Seafood merupakan website informasi dan pemesanan hasil laut Indonesia. Temukan berbagai jenis seafood beserta informasi rasa, tekstur, harga dan rekomendasi olahan, serta lakukan pemesanan sesuai kebutuhan.</p>
+              <div class="row g-2 text-center">
+                <div class="col-4">
+                  <div class="about-feature">Beragam<br>Seafood</div>
+                </div>
+                <div class="col-4">
+                  <div class="about-feature">Hasil Laut<br>Lokal</div>
+                </div>
+                <div class="col-4">
+                  <div class="about-feature">Pemesanan<br>Mudah</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="katalog" class="section-space">
+        <div class="container">
+          <h2 class="section-title text-center">Katalog Hasil Laut</h2>
+          <div class="row justify-content-center g-2 mb-3">
+            <div class="col-md-6">
+              <label class="visually-hidden" for="search">Cari seafood</label>
+              <input class="form-control" type="search" id="search" oninput="tampilkanKatalog()" placeholder="Cari nama hasil laut...">
+            </div>
+            <div class="col-md-3">
+              <label class="visually-hidden" for="filter">Kategori katalog</label>
+              <select class="form-select" id="filter" onchange="pilihKategori()">
+                <option value="">Semua Kategori</option>
+                <option value="Ikan">Ikan</option>
+                <option value="Kerang">Kerang</option>
+                <option value="Udang">Udang</option>
+                <option value="Cumi, Sotong &amp; Gurita">Cumi, Sotong &amp; Gurita</option>
+                <option value="Kepiting">Kepiting</option>
+                <option value="Lobster">Lobster</option>
+              </select>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <small id="resultCount" class="text-secondary" aria-live="polite"></small>
+            <small class="text-secondary">Harga per kg</small>
+          </div>
+          <div class="row g-3" id="catalog"></div>
+          <div class="text-center mt-3">
+            <button type="button" id="showMore" class="btn btn-outline-primary" onclick="lihatSemua()">Lihat Semua Seafood</button>
+          </div>
+        </div>
+      </section>
+      <section id="galeri" class="section-space">
+        <div class="container">
+          <h2 class="section-title text-center">Galeri</h2>
+          <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+            <div class="col">
+              <figure class="gallery-card mb-0">
+                <img src="assets/images/galeri-aktivitas.jpg" alt="Foto aktivitas nelayan" loading="lazy">
+                <figcaption>Aktivitas Nelayan</figcaption>
+              </figure>
+            </div>
+            <div class="col">
+              <figure class="gallery-card mb-0">
+                <img src="assets/images/galeri-tangkapan.jpg" alt="Foto hasil tangkapan" loading="lazy">
+                <figcaption>Hasil Tangkapan</figcaption>
+              </figure>
+            </div>
+            <div class="col">
+              <figure class="gallery-card mb-0">
+                <img src="assets/images/galeri-pasar.jpg" alt="Foto pasar ikan" loading="lazy">
+                <figcaption>Pasar Ikan</figcaption>
+              </figure>
+            </div>
+            <div class="col">
+              <figure class="gallery-card mb-0">
+                <img src="assets/images/galeri-ikan-bakar.jpg" alt="Foto ikan bakar" loading="lazy">
+                <figcaption>Ikan Bakar</figcaption>
+              </figure>
+            </div>
+            <div class="col">
+              <figure class="gallery-card mb-0">
+                <img src="assets/images/galeri-kepiting-olah.jpg" alt="Foto olahan kepiting" loading="lazy">
+                <figcaption>Olahan Kepiting</figcaption>
+              </figure>
+            </div>
+            <div class="col">
+              <figure class="gallery-card mb-0">
+                <img src="assets/images/galeri-udang-olah.jpg" alt="Foto olahan udang" loading="lazy">
+                <figcaption>Olahan Udang</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="pemesanan" class="section-space">
+        <div class="container">
+          <div class="card section-panel">
+            <div class="card-header panel-heading">
+              <h2>Pemesanan Seafood</h2>
+            </div>
+            <form id="orderForm" class="p-3" novalidate onsubmit="return kirimPesanan()">
+              <div class="row g-3">
+                <div class="col-lg-4">
+                  <div class="card subpanel h-100">
+                    <h3 class="card-header">Informasi Pelanggan</h3>
+                    <div class="card-body p-3">
+                      <label class="form-label" for="customerName">Nama pelanggan <span class="required">*</span>
+                      </label>
+                      <input id="customerName" aria-describedby="customerNameFeedback" class="form-control" required maxlength="100" placeholder="Masukkan nama lengkap" autocomplete="name">
+                      <div id="customerNameFeedback" class="invalid-feedback" aria-live="polite"></div>
+                      <label class="form-label mt-3" for="customerEmail">Email <span class="required">*</span>
+                      </label>
+                      <input id="customerEmail" aria-describedby="customerEmailFeedback" type="email" class="form-control" required maxlength="150" placeholder="Masukkan alamat email" autocomplete="email">
+                      <div id="customerEmailFeedback" class="invalid-feedback" aria-live="polite"></div>
+                      <label class="form-label mt-3" for="phone">No. WhatsApp <span class="required">*</span>
+                      </label>
+                      <input id="phone" aria-describedby="phoneFeedback" class="form-control" type="tel" required minlength="10" maxlength="15" pattern="[0-9]{10,15}" inputmode="numeric" placeholder="Masukkan nomor anda" autocomplete="tel">
+                      <div id="phoneFeedback" class="invalid-feedback" aria-live="polite"></div>
+                      <label class="form-label mt-3" for="address">Alamat pengiriman <span class="required">*</span>
+                      </label>
+                      <textarea id="address" aria-describedby="addressFeedback" class="form-control" rows="3" required maxlength="250" placeholder="Alamat lengkap pengiriman" autocomplete="street-address"></textarea>
+                      <div id="addressFeedback" class="invalid-feedback" aria-live="polite"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-8">
+                  <div class="card subpanel h-100">
+                    <h3 class="card-header">Detail Pesanan</h3>
+                    <div class="card-body p-3">
+                      <div class="row g-3">
+                        <div class="col-sm-6">
+                          <label class="form-label" for="orderCategory">Kategori Seafood</label>
+                          <select id="orderCategory" aria-describedby="orderCategoryFeedback" class="form-select" required onchange="isiJenisSeafood()">
+                            <option value="Ikan">Ikan</option>
+                            <option value="Kerang">Kerang</option>
+                            <option value="Udang">Udang</option>
+                            <option value="Cumi, Sotong &amp; Gurita">Cumi, Sotong &amp; Gurita</option>
+                            <option value="Kepiting">Kepiting</option>
+                            <option value="Lobster">Lobster</option>
+                          </select>
+                          <div id="orderCategoryFeedback" class="invalid-feedback" aria-live="polite"></div>
+                        </div>
+                        <div class="col-sm-6">
+                          <label class="form-label" for="orderProduct">Jenis Seafood</label>
+                          <select id="orderProduct" aria-describedby="orderProductFeedback" class="form-select" required onchange="hitungHarga()"></select>
+                          <div id="orderProductFeedback" class="invalid-feedback" aria-live="polite"></div>
+                        </div>
+                        <div class="col-sm-4">
+                          <label for="unitPrice" class="form-label">Harga / kg</label>
+                          <input id="unitPrice" class="form-control price-field" readonly>
+                        </div>
+                        <div class="col-sm-4">
+                          <label for="quantity" class="form-label">Jumlah (kg)</label>
+                          <input id="quantity" aria-describedby="quantityFeedback" class="form-control" type="number" min="0.01" max="10000" step="0.01" required value="1" inputmode="decimal" oninput="hitungHarga()">
+                          <div id="quantityFeedback" class="invalid-feedback" aria-live="polite"></div>
+                        </div>
+                        <div class="col-sm-4">
+                          <label for="subtotal" class="form-label">Subtotal Otomatis</label>
+                          <output id="subtotal" class="form-control subtotal" for="quantity orderProduct" aria-live="polite">Rp0</output>
+                        </div>
+                        <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-end gap-2">
+                          <button id="addOrder" class="btn btn-primary" type="button" onclick="tambahPesanan()">+ Tambah Pesanan</button>
+                        </div>
+                        <div class="col-sm-6">
+                          <label for="delivery" class="form-label">Tanggal pengiriman <span class="required">*</span>
+                          </label>
+                          <input type="date" id="delivery" aria-describedby="deliveryFeedback" class="form-control" required>
+                          <div id="deliveryFeedback" class="invalid-feedback" aria-live="polite"></div>
+                        </div>
+                        <div class="col-sm-6">
+                          <label for="payment" class="form-label">Metode pembayaran <span class="required">*</span>
+                          </label>
+                          <select id="payment" aria-describedby="paymentFeedback" class="form-select" required>
+                            <option value="">Pilih metode</option>
+                            <option>Transfer bank</option>
+                            <option>COD</option>
+                          </select>
+                          <div id="paymentFeedback" class="invalid-feedback" aria-live="polite"></div>
+                        </div>
+                        <div class="col-12">
+                          <label for="notes" class="form-label">Catatan tambahan <small class="text-secondary">(opsional)</small>
+                          </label>
+                          <textarea id="notes" class="form-control" rows="2" maxlength="250" placeholder="Misalnya: ikan dibersihkan terlebih dahulu..."></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-8">
+                  <div class="card subpanel h-100">
+                    <h3 class="card-header">Pesanan Anda <span id="cartCount" class="small fw-normal"></span>
+                    </h3>
+                    <div class="table-responsive">
+                      <table class="table table-sm align-middle mb-0">
+                        <thead>
+                          <tr>
+                            <th>No.</th>
+                            <th>Jenis Seafood</th>
+                            <th>Harga/kg</th>
+                            <th>Berat (kg)</th>
+                            <th>Subtotal</th>
+                            <th>Aksi</th>
+                          </tr>
+                        </thead>
+                        <tbody id="cartBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="card subpanel h-100">
+                    <h3 class="card-header">Total Pembayaran</h3>
+                    <div class="card-body p-3">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span>Total Berat</span>
+                        <strong id="totalWeight">0 kg</strong>
+                      </div>
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span>Total Harga</span>
+                        <strong id="grandTotal" class="total-price" aria-live="polite">Rp0</strong>
+                      </div>
+                      <small class="text-secondary d-block mb-3">Belum termasuk ongkos kirim.</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-check mt-3 mb-3">
+                <input class="form-check-input" type="checkbox" id="agreement" aria-describedby="agreementFeedback" required>
+                <label class="form-check-label" for="agreement">Saya menyetujui data yang dikirimkan.</label>
+                <div id="agreementFeedback" class="invalid-feedback" aria-live="polite"></div>
+              </div>
+              <div id="cartFeedback" class="text-danger small mb-2 d-none" role="alert">Tambahkan minimal satu jenis seafood ke pesanan.</div>
+              <button type="submit" class="btn btn-primary w-100">Kirim Pemesanan</button>
+            </form>
+            <div id="orderSuccess" class="card mx-3 mb-3 d-none" role="status" aria-live="polite" tabindex="-1">
+              <div class="alert alert-success d-flex align-items-center gap-3 rounded-0 border-0 mb-0">
+                <span class="receipt-check rounded-circle">✓</span>
+                <div>
+                  <h3 class="h5 fw-bold mb-1">Pemesanan Berhasil!</h3>
+                  <p class="mb-0">Terima kasih, <strong id="namaBerhasil"></strong>. Pesanan Anda berhasil dicatat.</p>
+                </div>
+              </div>
+              <div class="receipt-content">
+                <h4 class="receipt-label">Rincian Pesanan</h4>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle receipt-table mb-0">
+                    <thead>
+                      <tr><th>Jenis Seafood</th><th class="text-end">Jumlah</th><th class="text-end">Subtotal</th></tr>
+                    </thead>
+                    <tbody id="notaBaris"></tbody>
+                  </table>
+                </div>
+                <div class="receipt-total d-flex justify-content-between align-items-center flex-wrap gap-3 p-3 my-3 rounded">
+                  <div><small class="text-secondary d-block">Total berat</small><strong id="notaBerat"></strong></div>
+                  <div class="text-end"><small class="text-secondary d-block">Total pembayaran</small>
+                    <strong class="receipt-amount" id="notaTotal"></strong></div>
+                </div>
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <h4 class="receipt-label">Informasi Pelanggan</h4>
+                    <dl class="receipt-info">
+                      <dt>Nama</dt><dd id="notaNama"></dd>
+                      <dt>Email</dt><dd id="notaEmail"></dd>
+                      <dt>WhatsApp</dt><dd id="notaTelepon"></dd>
+                      <dt>Alamat</dt><dd id="notaAlamat"></dd>
+                    </dl>
+                  </div>
+                  <div class="col-md-6">
+                    <h4 class="receipt-label">Informasi Pengiriman</h4>
+                    <dl class="receipt-info">
+                      <dt>Tanggal</dt><dd id="notaTanggal"></dd>
+                      <dt>Pembayaran</dt><dd id="notaBayar"></dd>
+                      <dt>Catatan</dt><dd id="notaCatatan"></dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card subpanel mt-3">
+            <h3 class="card-header">Riwayat Pemesanan</h3>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Pelanggan</th>
+                    <th>Pengiriman</th>
+                    <th>Berat</th>
+                    <th>Total</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="historyBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="kontak" class="pt-4 pb-3">
+      <div class="container">
+        <div class="row g-4 mb-3">
+          <div class="col-md-5">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <img src="assets/images/logo.svg" width="42" height="32" alt="">
+              <strong class="fs-5">Segara Seafood</strong>
+            </div>
+            <p class="small mb-0">Menyediakan berbagai pilihan hasil laut segar dan berkualitas.</p>
+          </div>
+          <div class="col-md-3">
+            <h2 class="h6 fw-bold mb-2">Menu</h2>
+            <ul class="list-unstyled small mb-0 footer-links">
+              <li>
+                <a href="#beranda">Beranda</a>
+              </li>
+              <li>
+                <a href="#tentang">Tentang Kami</a>
+              </li>
+              <li>
+                <a href="#katalog">Katalog</a>
+              </li>
+              <li>
+                <a href="#galeri">Galeri</a>
+              </li>
+              <li>
+                <a href="#pemesanan">Pesan Seafood</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h2 class="h6 fw-bold mb-2">Kontak Kami</h2>
+            <p class="small mb-1">Lokasi: Semarang, Jawa Tengah, Indonesia</p>
+            <p class="small mb-1">Instagram: @segaraseafood</p>
+            <p class="small mb-1">WhatsApp: 0823-1493-8703</p>
+            <p class="small mb-1">Email: segaraseafood@gmail.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom pt-3 text-center">
+          <small>© 2026 Segara Seafood</small>
+        </div>
+      </div>
+    </footer>
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="detailTitle">Detail Seafood</h2>
+            <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body" id="detailBody">
+            <div class="row g-3">
+              <div class="col-md-5">
+                <img id="detailFoto" src="assets/images/tuna.jpg" class="detail-photo" alt="Ikan Tuna">
+                <h3 class="product-price fs-5 mt-2" id="detailHarga"></h3>
+              </div>
+              <div class="col-md-7">
+                <dl class="row mb-0 detail-info">
+                  <dt class="col-4">Kategori</dt><dd class="col-8" id="detailKategori"></dd>
+                  <dt class="col-4">Rasa</dt><dd class="col-8" id="detailRasa"></dd>
+                  <dt class="col-4">Tekstur</dt><dd class="col-8" id="detailTekstur"></dd>
+                  <dt class="col-4">Olahan</dt><dd class="col-8" id="detailOlahan"></dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
+            <button id="detailOrder" type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="pesanProduk()">Pesan Sekarang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptTitle" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="receiptTitle" class="modal-title fs-5">Detail Pesanan</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div id="receiptBody" class="modal-body p-0">
+            <div class="receipt-content">
+              <h4 class="receipt-label">Rincian Pesanan</h4>
+              <div class="table-responsive">
+                <table class="table table-sm align-middle receipt-table mb-0">
+                  <thead>
+                    <tr><th>Jenis Seafood</th><th class="text-end">Jumlah</th><th class="text-end">Subtotal</th></tr>
+                  </thead>
+                  <tbody id="riwayatNotaBaris"></tbody>
+                </table>
+              </div>
+              <div class="receipt-total d-flex justify-content-between align-items-center flex-wrap gap-3 p-3 my-3 rounded">
+                <div><small class="text-secondary d-block">Total berat</small><strong id="riwayatNotaBerat"></strong></div>
+                <div class="text-end"><small class="text-secondary d-block">Total pembayaran</small>
+                  <strong class="receipt-amount" id="riwayatNotaTotal"></strong></div>
+              </div>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <h4 class="receipt-label">Informasi Pelanggan</h4>
+                  <dl class="receipt-info">
+                    <dt>Nama</dt><dd id="riwayatNotaNama"></dd>
+                    <dt>Email</dt><dd id="riwayatNotaEmail"></dd>
+                    <dt>WhatsApp</dt><dd id="riwayatNotaTelepon"></dd>
+                    <dt>Alamat</dt><dd id="riwayatNotaAlamat"></dd>
+                  </dl>
+                </div>
+                <div class="col-md-6">
+                  <h4 class="receipt-label">Informasi Pengiriman</h4>
+                  <dl class="receipt-info">
+                    <dt>Tanggal</dt><dd id="riwayatNotaTanggal"></dd>
+                    <dt>Pembayaran</dt><dd id="riwayatNotaBayar"></dd>
+                    <dt>Catatan</dt><dd id="riwayatNotaCatatan"></dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="bootstrap-5.3.3-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
